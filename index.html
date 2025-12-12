@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>診所新人手冊 (舒適森系版)</title>
+    <style>
+        /* =========================================
+           1. 視覺核心設定 (舒適森系配色)
+           ========================================= */
+        :root {
+            /* 背景：極淡薄荷綠 (護眼舒適) */
+            --bg-color: #F1F8E9; 
+            
+            /* 主色：墨綠色 (用於文字、邊框、按鈕) */
+            --primary-green: #2E7D32; 
+            
+            /* Header：粉嫩綠 (指定色號) */
+            --header-bg: #c2eec9; 
+            
+            /* 標題底色：亮黃色 (舒適亮點) */
+            --title-bg: #FFF9C4;
+            /* 標題文字：墨綠色 */
+            --title-text: #2E7D32;
+
+            /* 表格表頭：淡綠色 */
+            --table-header-bg: #E8F5E9;
+            
+            /* 內文標籤：淡黃色 */
+            --highlight-yellow: #FFF9C4;
+            
+            --text-main: #333;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0; padding: 0;
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* Header：粉嫩綠 */
+        header {
+            background: var(--header-bg);
+            padding: 15px;
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            text-align: center;
+            border-bottom: 1px solid rgba(46, 125, 50, 0.1);
+        }
+
+        /* 標題設計：淡黃底 + 墨綠字 */
+        h1 { 
+            margin: 0; 
+            display: inline-block;
+            background-color: var(--title-bg);
+            color: var(--title-text);
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            letter-spacing: 1px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 2px solid #F0F4C3;
+        }
+
+        /* 滑動選單 */
+        .nav-scroller {
+            display: flex; overflow-x: auto; white-space: nowrap;
+            padding: 15px; background: rgba(255,255,255,0.85);
+            position: sticky; top: 78px; z-index: 99;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            backdrop-filter: blur(5px);
+        }
+        
+        /* 按鈕樣式 (統一回復為墨綠色系) */
+        .nav-btn {
+            background: white; 
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 8px 22px; margin-right: 12px;
+            border-radius: 25px; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s; flex-shrink: 0;
+        }
+        /* 激活狀態 */
+        .nav-btn.active {
+            background-color: var(--primary-green); 
+            color: white;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3); 
+            transform: translateY(-1px);
+        }
+
+        /* 內容區 */
+        main { padding: 25px 20px; max-width: 1200px; margin: 0 auto; }
+        .card-grid { display: grid; grid-template-columns: 1fr; gap: 25px; }
+        @media (min-width: 768px) { .card-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+        /* 卡片設計 */
+        .card {
+            background: white; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            border: 1px solid rgba(255,255,255,0.6); display: block;
+            cursor: pointer; transition: transform 0.2s;
+        }
+        .card:active { transform: scale(0.98); }
+
+        .card-img-wrap {
+            width: 100%; min-height: 200px; background: #fff;
+            position: relative; 
+            border-bottom: 1px solid #f0f0f0;
+            display: flex; align-items: center; justify-content: center;
+            padding: 10px;
+        }
+        .card-img { width: 100%; height: auto; max-height: 250px; object-fit: contain; display: block; }
+
+        .img-fallback {
+            display: none; text-align: center; color: #999; font-size: 0.9rem;
+            padding: 20px; width: 100%;
+        }
+        .img-fallback b { display: block; color: #E53935; margin-bottom: 5px; }
+
+        .card-body { padding: 18px; }
+        
+        .card-text { 
+            font-size: 1rem; color: #555; margin: 0; 
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           2. 表格與文字排版
+           ========================================= */
+        
+        .phone-header {
+            color: #0277BD; 
+            font-weight: bold; font-size: 1.15rem;
+            margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+        }
+        .phone-header::before { content: '📞'; }
+
+        .map-list { 
+            list-style: none; padding: 0; margin: 0 0 25px 0; 
+            color: #444; font-size: 1.05rem; 
+        }
+        .map-list li { margin-bottom: 8px; padding-left: 12px; border-left: 4px solid var(--header-bg); }
+        .map-list strong { color: #d84315; }
+
+        /* 表格配色 */
+        .map-table { 
+            width: 100%; border-collapse: separate; border-spacing: 0; 
+            font-size: 1rem; 
+            background: white; border-radius: 12px; overflow: hidden;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        
+        .map-table th { 
+            background-color: var(--table-header-bg); 
+            color: #1B5E20; 
+            font-weight: bold; padding: 15px 12px; text-align: left; 
+            border-bottom: 2px solid #A5D6A7;
+        }
+        
+        .map-table td { padding: 12px; border-bottom: 1px solid #f5f5f5; color: #444; vertical-align: middle; }
+        .map-table tr:nth-child(even) { background-color: #FAFCFA; }
+
+        /* 色點 */
+        .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,0.1);}
+        .dot-grey { background: #9E9E9E; } .dot-red { background: #E53935; }
+        .dot-green { background: #43A047; } .dot-blue { background: #1E88E5; }
+        .dot-orange { background: #FB8C00; } .dot-purple { background: #8E24AA; }
+        .dot-yellow { background: #FDD835; border: 1px solid #F9A825; }
+        .dot-white { background: #FFFFFF; border: 1px solid #ccc; }
+
+        .info-list-chair { padding-left: 20px; color: #444; margin-top: 10px;}
+        .info-list-chair li { margin-bottom: 10px; }
+        
+        b { 
+            color: var(--primary-green); 
+            font-size: 1.25rem; display: block; margin-bottom: 12px; 
+            border-bottom: 2px solid #E8F5E9; padding-bottom: 8px;
+        }
+
+        /* =========================================
+           3. 左圖右文燈箱
+           ========================================= */
+        .lightbox {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; 
+            background: rgba(30, 40, 30, 0.85); /* 深綠灰遮罩 */
+            z-index: 2000; justify-content: center; align-items: center;
+            backdrop-filter: blur(3px);
+        }
+        .lightbox.active { display: flex; animation: fadeIn 0.3s; }
+
+        .lightbox-container {
+            width: 95%; max-width: 1200px; height: 85vh;
+            background: white;
+            border-radius: 12px;
+            display: flex; 
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+        }
+
+        .lightbox-img-area {
+            flex: 6; 
+            background: #ffffff; 
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+            border-right: 1px solid #f0f0f0;
+            padding: 15px;
+        }
+        .lightbox-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .lightbox-text-area {
+            flex: 4;
+            padding: 35px;
+            overflow-y: auto;
+            background: white;
+            font-size: 1.1rem; line-height: 1.8;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .lightbox-container { flex-direction: column; width: 100%; height: 100%; border-radius: 0; }
+            .lightbox-img-area { 
+                flex: 4; 
+                border-right: none; 
+                border-bottom: 1px solid #f0f0f0;
+                padding: 10px;
+            }
+            .lightbox-text-area { flex: 6; padding: 25px; }
+        }
+
+        /* 切換按鈕 (墨綠色) */
+        .lb-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 50px; height: 50px; border-radius: 50%;
+            background: rgba(46, 125, 50, 0.15); 
+            border: 1px solid rgba(46, 125, 50, 0.2);
+            color: var(--primary-green);
+            font-size: 24px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 2020; transition: all 0.2s;
+        }
+        .lb-btn:hover { background: rgba(46, 125, 50, 0.9); color: white; border-color: transparent; }
+        .lb-prev { left: 10px; } .lb-next { right: 10px; }
+        
+        .lb-close { 
+            position: absolute; top: 15px; right: 15px; 
+            width: 40px; height: 40px; background: rgba(0,0,0,0.05); 
+            color: #555; 
+            font-size: 28px; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            cursor: pointer; z-index: 2030; transition: all 0.2s;
+        }
+        .lb-close:hover { background: rgba(0,0,0,0.15); color: #000; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>診所新人助理教學手冊</h1>
+</header>
+
+<nav class="nav-scroller" id="navContainer"></nav>
+
+<main>
+    <div id="loading" style="text-align:center; padding:20px; color:#666;">系統載入中...</div>
+    <div id="contentArea" class="card-grid"></div>
+</main>
+
+<div class="lightbox" id="lightbox">
+    <div class="lb-close" onclick="closeLightbox()">×</div>
+    <button class="lb-btn lb-prev" onclick="changeSlide(-1)">❮</button>
+    <button class="lb-btn lb-next" onclick="changeSlide(1)">❯</button>
+
+    <div class="lightbox-container">
+        <div class="lightbox-img-area" id="lbTouchArea">
+            <img src="" class="lightbox-img" id="lbImage">
+            <div id="lbFallback" style="display:none; color:#ccc; text-align:center;">(圖片暫缺)</div>
+        </div>
+        <div class="lightbox-text-area">
+            <div id="lbDesc"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===================================
+    // 1. 資料庫
+    // ===================================
+
+    const html1F = `
+        <b>【1F 環境配置與分機】</b>
+        <div class="phone-header">電話分機 (藍字)</div>
+        <ul class="map-list">
+            <li><strong>1F 櫃台 (11-13)：</strong>掛號、約診、收費</li>
+            <li><strong>後勤區 (14-16)：</strong>休息室、X光、諮詢</li>
+        </ul>
+        
+        <table class="map-table">
+            <thead>
+                <tr>
+                    <th width="15%">冷氣</th>
+                    <th width="35%">區域</th>
+                    <th>色碼</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>櫃台</td>
+                    <td>--</td>
+                </tr>
+                <tr>
+                    <td rowspan="2">2</td>
+                    <td>X光室</td>
+                    <td>--</td>
+                </tr>
+                <tr>
+                    <td>第7診</td>
+                    <td><span class="dot dot-grey"></span>107 (灰)</td>
+                </tr>
+            </tbody>
+        </table>`;
+
+    const html2F = `
+        <b>【2F 環境配置與分機】</b>
+        <div class="phone-header">電話分機 (藍字)</div>
+        <ul class="map-list">
+            <li><strong>2F 診間 (21-26)：</strong>各診療椅</li>
+            <li><strong>後勤 (27-28)：</strong>消毒室、醫修</li>
+        </ul>
+        
+        <table class="map-table">
+            <thead>
+                <tr>
+                    <th width="15%">冷氣</th>
+                    <th width="35%">診別</th>
+                    <th>色碼</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>3</td>
+                    <td>第1診</td>
+                    <td><span class="dot dot-red"></span>201 (紅)</td>
+                </tr>
+                <tr>
+                    <td rowspan="2">4</td>
+                    <td>第2診</td>
+                    <td><span class="dot dot-green"></span>202 (綠)</td>
+                </tr>
+                <tr>
+                    <td>第3診</td>
+                    <td><span class="dot dot-yellow"></span>203 (黃)</td>
+                </tr>
+                <tr>
+                    <td rowspan="2">5</td>
+                    <td>第4診</td>
+                    <td><span class="dot dot-orange"></span>204 (橘)</td>
+                </tr>
+                <tr>
+                    <td>第5診</td>
+                    <td><span class="dot dot-blue"></span>205 (藍)</td>
+                </tr>
+                <tr>
+                    <td rowspan="2">6</td>
+                    <td>第6診</td>
+                    <td><span class="dot dot-purple"></span>206 (紫)</td>
+                </tr>
+                <tr>
+                    <td>消毒室</td>
+                    <td><span class="dot dot-white"></span>(白)</td>
+                </tr>
+            </tbody>
+        </table>`;
+
+    const db = {
+        "map_1": html1F,
+        "map_2": html2F,
+        
+        "chair_1": `
+            <b>【基本功能介紹】</b>
+            <p>請對照圖片中的編號位置：</p>
+            <ul class="info-list-chair">
+                <li><strong>1. 控制面板：</strong>操作椅位升降與記憶。</li>
+                <li><strong>2. 電源總開關：</strong>每日開診前請確認開啟。</li>
+                <li><strong>3. 氣壓調整：</strong>調整 H/P 出氣量。</li>
+                <li><strong>4. 電動馬達：</strong>(選配) 慢速磨牙機。</li>
+                <li><strong>5. FARO 頭燈：</strong>反射式 LED 手術燈。</li>
+                <li><strong>6. 腳踏開關：</strong>控制手機運轉。</li>
+            </ul>`,
+            
+        "chair_2": `
+            <b>【控制面板操作】</b>
+            <ul class="info-list-chair">
+                <li><strong>S1 / S2 (記憶鍵)：</strong>調整好位置後，長壓直到聽到「嗶」聲即記憶完成。</li>
+                <li><strong>0 (復位鍵)：</strong>讓診療椅回到最低、椅背最直的狀態。</li>
+                <li><strong>漱口鍵：</strong>椅背自動升起，再按一次會回到原治療位置。</li>
+                <li><strong>杯水/痰盆：</strong>控制給水與沖洗痰盆。</li>
+            </ul>`,
+            
+        "chair_3": `
+            <b>【腳踏板操作】</b>
+            <ul class="info-list-chair">
+                <li><strong>右邊踏板 (A)：</strong>僅供氣運轉 (無水)。</li>
+                <li><strong>左邊踏板 (W)：</strong>有水有氣供應。</li>
+            </ul>
+            <p><strong>💡 操作技巧：</strong><br>踩踏的深淺可控制轉速，輕踩為慢速，重踩為全速。</p>`,
+            
+        "chair_4": `
+            <b>【底座腳控】</b>
+            <p>當雙手皆有汙染或忙碌時，可用腳尖撥動底座開關：</p>
+            <ul class="info-list-chair">
+                <li><strong>搖桿：</strong>上下控制升降，左右控制椅背傾斜。</li>
+                <li><strong>按鍵：</strong>包含記憶位 S1、S2 及復位功能。</li>
+            </ul>
+            <p style="color:#d32f2f;">※ 請保持底座周圍淨空，避免椅子下降時壓壞物品。</p>`,
+            
+        "chair_5": `
+            <b>【側邊旋鈕調整】</b>
+            <ul class="info-list-chair">
+                <li><strong>水量調整：</strong>逆時針旋轉可變大，順時針變小。</li>
+                <li><strong>氣量調整：</strong>通常設定好後不需頻繁更動。</li>
+            </ul>
+            <p><strong>⚠️ 故障排除：</strong><br>若手機不出水，請優先檢查這裡的旋鈕是否被誤關。</p>`,
+            
+        "chair_6": `
+            <b>【儀表板功能】</b>
+            <ul class="info-list-chair">
+                <li><strong>1. 氣壓式煞車鈕：</strong>按住按鈕，醫師盤面即可自由移動高低；放開即鎖定。</li>
+                <li><strong>2. 進氣壓力表：</strong>正常運作壓力應在 <strong>3kg ~ 4.5kg</strong> 之間。</li>
+            </ul>`,
+            
+        "chair_7": `
+            <b>【FARO 手術燈】</b>
+            <ul class="info-list-chair">
+                <li><strong>開關：</strong>手桿向左撥為亮，向右撥為暗。</li>
+                <li><strong>模式切換：</strong>向左長壓 5 秒，聽到嗶嗶聲可切換模式。</li>
+                <li><strong>消毒：</strong>兩側握柄可拆下，放入高溫高壓鍋消毒 (134°C)。</li>
+            </ul>`,
+            
+        "chair_8": `
+            <b>【電動馬達 (選配)】</b>
+            <ul class="info-list-chair">
+                <li><strong>1:1：</strong>正常轉速模式。</li>
+                <li><strong>1:5：</strong>加速模式 (紅標手機用)。</li>
+                <li><strong>REV：</strong>反轉模式 (通常用於根管治療)。</li>
+            </ul>
+            <p><strong>⚠️ 故障排除：</strong><br>若螢幕顯示錯誤代碼，請將主機「放回掛架」，等待幾秒後再次拿起，即可重置。</p>`,
+            
+        "chair_9": `
+            <b>【重要保養：濾網】</b>
+            <p>位於機身側蓋內部，請定期檢查：</p>
+            <ul class="info-list-chair">
+                <li><strong>1. 吸唾濾網：</strong>建議每週拆下清洗 (逆時針旋開)。</li>
+                <li><strong>2. 逆流閥 (標示8)：</strong>
+                    <br>操作方式：將閥門往上推，逆流約 20 秒清潔管路。
+                    <br><strong style="color:red;">注意：完成後務必將閥門往下拉到底！</strong>
+                    <br>(若沒拉到底，吸唾管會沒有吸力)
+                </li>
+            </ul>`,
+            
+        "chair_10": `
+            <b>【緊急處置：總開關】</b>
+            <ul class="info-list-chair">
+                <li><strong>1. 進氣總開關</strong></li>
+                <li><strong>2. 進水總開關</strong></li>
+            </ul>
+            <p>若發現診療椅有嚴重漏水、漏氣聲，或無法停止運作時，請立即關閉這兩個開關，並通知廠商維修。</p>`
+    };
+
+    const cats = [
+        {id:'map', name:'環境配置', color:'#FFF9C4'}, 
+        {id:'chair', name:'診療椅操作', color:'#FFF9C4'},
+        {id:'instrument', name:'器械準備', color:'#FFF9C4'},
+        {id:'other', name:'其他事項', color:'#FFF9C4'}
+    ];
+
+    // ===================================
+    // 2. 核心邏輯
+    // ===================================
+    let galleryList = [];
+    let currentGalleryIndex = 0;
+    
+    window.onload = function() {
+        try {
+            initNav();
+            loadCategory('map');
+            setupSwipe();
+            setupKeyboard();
+            document.getElementById('loading').style.display = 'none';
+        } catch(e) {
+            console.error(e);
+            document.getElementById('loading').innerText = '載入發生錯誤，請重新整理';
+        }
+    };
+
+    function initNav() {
+        const nav = document.getElementById('navContainer');
+        cats.forEach((c, i) => {
+            const btn = document.createElement('button');
+            btn.className = `nav-btn ${i===0?'active':''}`;
+            btn.innerText = c.name;
+            btn.onclick = (e) => {
+                document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+                e.target.classList.add('active');
+                loadCategory(c.id);
+            };
+            nav.appendChild(btn);
+        });
+    }
+
+    function loadCategory(catId) {
+        const grid = document.getElementById('contentArea');
+        grid.innerHTML = '';
+        galleryList = []; 
+
+        const MAX_CHECK = 20; 
+
+        for(let i=1; i<=MAX_CHECK; i++){
+            const key = `${catId}_${i}`;
+            const text = db[key];
+            if(!text && i > 10) continue;
+
+            const path = `images/${key}.jpg`;
+            const galleryIndex = galleryList.length;
+            
+            galleryList.push({ src: path, html: text || "待補充", key: key });
+
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.onclick = () => openLightbox(galleryIndex);
+
+            card.innerHTML = `
+                <div class="card-img-wrap">
+                    <img src="${path}" class="card-img" loading="lazy" 
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                    <div class="img-fallback">
+                        <b>圖片暫缺</b>
+                        <small>images/${key}.jpg</small>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-text">${text ? text.replace(/<[^>]*>?/gm, '') : "點擊查看詳情..."}</div>
+                </div>
+            `;
+            grid.appendChild(card);
+        }
+    }
+
+    // ===================================
+    // 3. 燈箱功能
+    // ===================================
+
+    function openLightbox(idx) {
+        if(idx < 0 || idx >= galleryList.length) return;
+        currentGalleryIndex = idx;
+        updateLightboxContent();
+        document.getElementById('lightbox').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function changeSlide(direction) {
+        let newIndex = currentGalleryIndex + direction;
+        if (newIndex >= galleryList.length) newIndex = 0;
+        if (newIndex < 0) newIndex = galleryList.length - 1;
+        currentGalleryIndex = newIndex;
+        updateLightboxContent();
+    }
+
+    function updateLightboxContent() {
+        const item = galleryList[currentGalleryIndex];
+        const imgEl = document.getElementById('lbImage');
+        const fallbackEl = document.getElementById('lbFallback');
+        const descEl = document.getElementById('lbDesc');
+        
+        imgEl.style.display = 'block';
+        fallbackEl.style.display = 'none';
+        
+        imgEl.src = item.src;
+        imgEl.onerror = function() {
+            this.style.display = 'none';
+            fallbackEl.style.display = 'block';
+        };
+        
+        descEl.innerHTML = item.html;
+    }
+
+    function setupSwipe() {
+        let touchStartX = 0;
+        const touchArea = document.getElementById('lbTouchArea');
+        if(!touchArea) return;
+
+        touchArea.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+
+        touchArea.addEventListener('touchend', e => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX < touchStartX - 50) changeSlide(1); 
+            if (touchEndX > touchStartX + 50) changeSlide(-1);
+        }, {passive: true});
+    }
+
+    function setupKeyboard() {
+        document.addEventListener('keydown', (e) => {
+            if(!document.getElementById('lightbox').classList.contains('active')) return;
+            if(e.key === 'ArrowLeft') changeSlide(-1);
+            if(e.key === 'ArrowRight') changeSlide(1);
+            if(e.key === 'Escape') closeLightbox();
+        });
+    }
+</script>
+
+</body>
+</html>
