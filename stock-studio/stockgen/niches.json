@@ -1,0 +1,115 @@
+{
+  "tech-backgrounds": {
+    "label": "高級科技感背景",
+    "category": 19,
+    "aspects": ["16:9", "3:2"],
+    "template": "{subject}, {style}, {palette} color palette, {lighting}, {composition}, ultra detailed, high resolution abstract background",
+    "title_template": "{Subject} with {palette} tones, {style_short} technology background",
+    "base_keywords": ["background", "technology", "abstract", "digital", "futuristic", "wallpaper", "banner", "website", "presentation", "innovation", "data", "modern", "concept", "design", "backdrop"],
+    "slots": {
+      "subject": [
+        {"text": "flowing particle waves", "kw": ["particles", "wave", "flow", "motion"]},
+        {"text": "glowing circuit board lines", "kw": ["circuit", "electronics", "hardware", "chip"]},
+        {"text": "3D network of connected nodes", "kw": ["network", "connection", "nodes", "blockchain"]},
+        {"text": "holographic data grid", "kw": ["hologram", "grid", "cyberspace", "virtual"]},
+        {"text": "fiber optic light streams", "kw": ["fiber optic", "light", "speed", "internet"]},
+        {"text": "isometric server racks made of glass", "kw": ["server", "cloud computing", "data center", "storage"]},
+        {"text": "abstract AI neural network structure", "kw": ["artificial intelligence", "neural network", "machine learning", "brain"]}
+      ],
+      "style": [
+        {"text": "minimalist clean aesthetic", "short": "minimalist", "kw": ["minimal", "clean", "simple"]},
+        {"text": "glassmorphism with frosted translucent layers", "short": "glassmorphism", "kw": ["glass", "translucent", "frosted"]},
+        {"text": "dark corporate premium look", "short": "corporate", "kw": ["corporate", "business", "premium", "elegant"]},
+        {"text": "cinematic depth of field", "short": "cinematic", "kw": ["cinematic", "depth", "bokeh"]}
+      ],
+      "palette": [
+        {"text": "deep navy and electric blue", "kw": ["blue", "navy", "dark"]},
+        {"text": "teal and violet", "kw": ["teal", "purple", "violet", "gradient"]},
+        {"text": "black and gold", "kw": ["gold", "black", "luxury"]},
+        {"text": "white and soft silver", "kw": ["white", "silver", "light", "bright"]}
+      ],
+      "lighting": [
+        {"text": "soft volumetric glow", "kw": ["glow", "glowing"]},
+        {"text": "neon rim lighting", "kw": ["neon", "shiny"]},
+        {"text": "subtle ambient light", "kw": ["ambient", "soft"]}
+      ],
+      "composition": [
+        {"text": "large empty negative space on the left for text", "kw": ["copy space", "space for text", "template"]},
+        {"text": "centered focal point with blurred edges", "kw": ["center", "focus"]},
+        {"text": "wide panoramic layout with empty space on the right", "kw": ["copy space", "panoramic", "header"]}
+      ]
+    }
+  },
+  "material-textures": {
+    "label": "特定材質紋理",
+    "category": 8,
+    "aspects": ["1:1", "3:2"],
+    "template": "seamless close-up texture of {subject}, {finish}, {palette}, {lighting}, flat top-down view, sharp focus, full frame, no objects",
+    "title_template": "{Subject} texture, {finish_short} surface background",
+    "base_keywords": ["texture", "surface", "background", "material", "pattern", "close-up", "detail", "full frame", "top view", "backdrop", "design element", "graphic resource"],
+    "slots": {
+      "subject": [
+        {"text": "brushed stainless steel", "kw": ["metal", "steel", "brushed", "industrial"]},
+        {"text": "natural travertine stone", "kw": ["stone", "travertine", "marble", "natural"]},
+        {"text": "raw concrete wall", "kw": ["concrete", "cement", "wall", "urban"]},
+        {"text": "japanese washi paper", "kw": ["paper", "washi", "fiber", "handmade"]},
+        {"text": "oak wood grain", "kw": ["wood", "oak", "grain", "timber"]},
+        {"text": "linen fabric weave", "kw": ["fabric", "linen", "textile", "cloth"]},
+        {"text": "terrazzo floor", "kw": ["terrazzo", "floor", "tile", "speckled"]},
+        {"text": "carbon fiber weave", "kw": ["carbon fiber", "composite", "weave", "sport"]}
+      ],
+      "finish": [
+        {"text": "matte finish", "short": "matte", "kw": ["matte"]},
+        {"text": "polished glossy finish", "short": "polished", "kw": ["polished", "glossy", "smooth"]},
+        {"text": "weathered rough finish", "short": "weathered", "kw": ["rough", "weathered", "grunge", "aged"]}
+      ],
+      "palette": [
+        {"text": "neutral beige tones", "kw": ["beige", "neutral", "cream"]},
+        {"text": "charcoal grey tones", "kw": ["grey", "gray", "charcoal", "dark"]},
+        {"text": "warm earthy tones", "kw": ["warm", "earthy", "brown"]},
+        {"text": "pale white tones", "kw": ["white", "light", "clean"]}
+      ],
+      "lighting": [
+        {"text": "even diffused studio lighting", "kw": ["even", "diffused"]},
+        {"text": "low raking side light emphasizing relief", "kw": ["relief", "shadow", "3d"]}
+      ]
+    }
+  },
+  "business-concepts": {
+    "label": "概念性商業情境（無人物）",
+    "category": 3,
+    "aspects": ["3:2", "16:9"],
+    "template": "conceptual business still life: {subject}, {setting}, {palette}, {lighting}, {composition}, photorealistic, no people, no text, no logos",
+    "title_template": "{Subject} on {setting_short}, {concept} business concept",
+    "base_keywords": ["business", "concept", "conceptual", "strategy", "success", "finance", "corporate", "office", "idea", "growth", "still life", "no people"],
+    "slots": {
+      "subject": [
+        {"text": "wooden blocks forming rising stairs with an arrow", "concept": "growth", "kw": ["growth", "progress", "steps", "career", "development"]},
+        {"text": "a single red chess piece standing out among white pieces", "concept": "leadership", "kw": ["leadership", "chess", "unique", "competition", "strategy"]},
+        {"text": "a glowing light bulb on a stack of books", "concept": "innovation", "kw": ["light bulb", "innovation", "creativity", "education", "knowledge"]},
+        {"text": "puzzle pieces fitting together", "concept": "teamwork", "kw": ["puzzle", "teamwork", "solution", "partnership", "cooperation"]},
+        {"text": "a padlock on a laptop keyboard", "concept": "cybersecurity", "kw": ["security", "cybersecurity", "privacy", "protection", "lock"]},
+        {"text": "a small green plant growing from a pile of coins", "concept": "sustainable investment", "kw": ["investment", "coins", "money", "sustainable", "esg", "savings"]},
+        {"text": "a paper target with a dart in the bullseye", "concept": "goal", "kw": ["target", "goal", "aim", "achievement", "marketing"]}
+      ],
+      "setting": [
+        {"text": "a clean white desk", "short": "white desk", "kw": ["desk", "workspace", "white"]},
+        {"text": "a dark slate surface", "short": "dark slate", "kw": ["dark", "slate", "moody"]},
+        {"text": "a pastel colored studio backdrop", "short": "pastel background", "kw": ["pastel", "studio", "colorful"]}
+      ],
+      "palette": [
+        {"text": "soft blue and white palette", "kw": ["blue"]},
+        {"text": "warm wood and green palette", "kw": ["green", "natural"]},
+        {"text": "monochrome with one accent color", "kw": ["monochrome", "minimal"]}
+      ],
+      "lighting": [
+        {"text": "soft window light", "kw": ["natural light", "soft light"]},
+        {"text": "dramatic spotlight", "kw": ["spotlight", "dramatic"]}
+      ],
+      "composition": [
+        {"text": "subject on the right with copy space on the left", "kw": ["copy space", "banner"]},
+        {"text": "shallow depth of field, close-up", "kw": ["close-up", "selective focus"]}
+      ]
+    }
+  }
+}
