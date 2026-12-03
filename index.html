@@ -328,6 +328,7 @@ MANUAL.forEach(cat => cat.items.forEach(it => {
 function toText(html) {
   const d = document.createElement('div');
   d.innerHTML = html || '';
+  d.querySelectorAll('td, th, li, p, tr').forEach(e => e.append(' '));
   return d.textContent.replace(/\s+/g, ' ').trim();
 }
 function esc(s) {
@@ -552,6 +553,8 @@ function toggleRead() {
   });
 
   const fromHash = () => {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
     const hash = decodeURIComponent(location.hash.slice(1));
     showCategory(MANUAL.some(c => c.id === hash) ? hash : MANUAL[0].id, false);
   };
