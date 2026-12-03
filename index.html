@@ -1,631 +1,563 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>診所新人手冊 (舒適森系版)</title>
-    <style>
-        /* =========================================
-           1. 視覺核心設定 (舒適森系配色)
-           ========================================= */
-        :root {
-            /* 背景：極淡薄荷綠 (護眼舒適) */
-            --bg-color: #F1F8E9; 
-            
-            /* 主色：墨綠色 (用於文字、邊框、按鈕) */
-            --primary-green: #2E7D32; 
-            
-            /* Header：粉嫩綠 (指定色號) */
-            --header-bg: #c2eec9; 
-            
-            /* 標題底色：亮黃色 (舒適亮點) */
-            --title-bg: #FFF9C4;
-            /* 標題文字：墨綠色 */
-            --title-text: #2E7D32;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>診所新人手冊</title>
+<style>
+  /* =========================================
+     1. 配色（舒適森系）
+     ========================================= */
+  :root {
+    --bg: #F1F8E9;
+    --green: #2E7D32;
+    --green-dark: #1B5E20;
+    --header-bg: #c2eec9;
+    --yellow: #FFF9C4;
+    --yellow-border: #F0F4C3;
+    --table-head: #E8F5E9;
+    --text: #333;
+    --muted: #666;
+    --card: #fff;
+    --warn: #C62828;
+    --warn-bg: #FFEBEE;
+    --tip-bg: #F1F8E9;
+    --radius: 16px;
+  }
 
-            /* 表格表頭：淡綠色 */
-            --table-header-bg: #E8F5E9;
-            
-            /* 內文標籤：淡黃色 */
-            --highlight-yellow: #FFF9C4;
-            
-            --text-main: #333;
-        }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    color: var(--text);
+    line-height: 1.6;
+  }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-            background-color: var(--bg-color);
-            margin: 0; padding: 0;
-            color: var(--text-main);
-            line-height: 1.6;
-            padding-bottom: 80px;
-        }
+  /* =========================================
+     2. 頂部：標題 + 搜尋 + 選單
+     ========================================= */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--header-bg);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  }
+  .title-row {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 1200px; margin: 0 auto; padding: 12px 16px;
+  }
+  h1 {
+    margin: 0; flex-shrink: 0;
+    background: var(--yellow); color: var(--green);
+    padding: 6px 20px; border-radius: 50px;
+    font-size: 1.2rem; font-weight: 800; letter-spacing: 1px;
+    border: 2px solid var(--yellow-border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .search {
+    flex: 1; min-width: 0; position: relative;
+  }
+  .search input {
+    width: 100%; font-size: 1rem;
+    padding: 9px 14px 9px 38px;
+    border: 1px solid rgba(46,125,50,0.25); border-radius: 25px;
+    background: #fff; color: var(--text); outline: none;
+  }
+  .search input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(46,125,50,0.15); }
+  .search::before {
+    content: '🔍'; position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    font-size: 0.9rem; opacity: 0.6; pointer-events: none;
+  }
+  @media (max-width: 560px) {
+    .title-row { flex-wrap: wrap; justify-content: center; }
+    .search { flex-basis: 100%; }
+  }
 
-        /* Header：粉嫩綠 */
-        header {
-            background: var(--header-bg);
-            padding: 15px;
-            position: sticky; top: 0; z-index: 100;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-            text-align: center;
-            border-bottom: 1px solid rgba(46, 125, 50, 0.1);
-        }
+  .nav {
+    display: flex; gap: 10px; overflow-x: auto;
+    padding: 10px 16px; background: rgba(255,255,255,0.9);
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-inner { display: flex; gap: 10px; max-width: 1200px; margin: 0 auto; }
+  .nav-btn {
+    background: #fff; border: 1px solid var(--green); color: var(--green);
+    padding: 7px 16px; border-radius: 25px;
+    font-size: 0.98rem; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: all 0.2s; flex-shrink: 0; white-space: nowrap;
+  }
+  .nav-btn .count { font-size: 0.78rem; font-weight: 500; opacity: 0.75; margin-left: 4px; }
+  .nav-btn.active {
+    background: var(--green); color: #fff;
+    box-shadow: 0 4px 12px rgba(46,125,50,0.3);
+  }
 
-        /* 標題設計：淡黃底 + 墨綠字 */
-        h1 { 
-            margin: 0; 
-            display: inline-block;
-            background-color: var(--title-bg);
-            color: var(--title-text);
-            padding: 10px 30px;
-            border-radius: 50px;
-            font-size: 1.5rem; 
-            font-weight: 800; 
-            letter-spacing: 1px; 
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            border: 2px solid #F0F4C3;
-        }
+  /* =========================================
+     3. 主內容：章節標題 + 卡片
+     ========================================= */
+  main { padding: 20px 16px 80px; max-width: 1200px; margin: 0 auto; }
 
-        /* 滑動選單 */
-        .nav-scroller {
-            display: flex; overflow-x: auto; white-space: nowrap;
-            padding: 15px; background: rgba(255,255,255,0.85);
-            position: sticky; top: 78px; z-index: 99;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-            backdrop-filter: blur(5px);
-        }
-        
-        /* 按鈕樣式 (統一回復為墨綠色系) */
-        .nav-btn {
-            background: white; 
-            border: 1px solid var(--primary-green);
-            color: var(--primary-green);
-            padding: 8px 22px; margin-right: 12px;
-            border-radius: 25px; font-size: 1rem; font-weight: 600;
-            cursor: pointer; transition: all 0.3s; flex-shrink: 0;
-        }
-        /* 激活狀態 */
-        .nav-btn.active {
-            background-color: var(--primary-green); 
-            color: white;
-            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3); 
-            transform: translateY(-1px);
-        }
+  .section-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin: 4px 0 18px;
+  }
+  .section-head h2 { margin: 0; color: var(--green-dark); font-size: 1.35rem; }
+  .progress { flex: 0 0 160px; font-size: 0.85rem; color: var(--muted); text-align: right; }
+  .bar { height: 6px; background: #fff; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .bar > span { display: block; height: 100%; background: var(--green); transition: width 0.3s; }
 
-        /* 內容區 */
-        main { padding: 25px 20px; max-width: 1200px; margin: 0 auto; }
-        .card-grid { display: grid; grid-template-columns: 1fr; gap: 25px; }
-        @media (min-width: 768px) { .card-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
 
-        /* 卡片設計 */
-        .card {
-            background: white; border-radius: 16px; overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-            border: 1px solid rgba(255,255,255,0.6); display: block;
-            cursor: pointer; transition: transform 0.2s;
-        }
-        .card:active { transform: scale(0.98); }
+  .card {
+    background: var(--card); border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    display: flex; flex-direction: column;
+    border: none; padding: 0; text-align: left; font: inherit; color: inherit;
+  }
+  .card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.09); }
+  .card:active { transform: scale(0.98); }
+  .card:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 
-        .card-img-wrap {
-            width: 100%; min-height: 200px; background: #fff;
-            position: relative; 
-            border-bottom: 1px solid #f0f0f0;
-            display: flex; align-items: center; justify-content: center;
-            padding: 10px;
-        }
-        .card-img { width: 100%; height: auto; max-height: 250px; object-fit: contain; display: block; }
+  .card-img-wrap {
+    height: 190px; background: #fff; border-bottom: 1px solid #f0f0f0;
+    display: flex; align-items: center; justify-content: center; padding: 10px;
+  }
+  .card-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .img-missing {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    color: #9E9E9E; font-size: 0.85rem; text-align: center;
+  }
+  .img-missing .ico { font-size: 1.8rem; opacity: 0.5; }
+  .img-missing code { font-size: 0.75rem; background: #f5f5f5; padding: 1px 6px; border-radius: 4px; }
 
-        .img-fallback {
-            display: none; text-align: center; color: #999; font-size: 0.9rem;
-            padding: 20px; width: 100%;
-        }
-        .img-fallback b { display: block; color: #E53935; margin-bottom: 5px; }
+  .card-body { padding: 16px 18px 18px; flex: 1; }
+  .card-title {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-weight: 700; color: var(--green-dark); font-size: 1.08rem; margin-bottom: 6px;
+  }
+  .card-text {
+    font-size: 0.95rem; color: #555; margin: 0;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-cat { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
 
-        .card-body { padding: 18px; }
-        
-        .card-text { 
-            font-size: 1rem; color: #555; margin: 0; 
-            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-            line-height: 1.6;
-        }
+  .badge {
+    font-size: 0.72rem; font-weight: 600; padding: 1px 8px; border-radius: 10px; white-space: nowrap;
+  }
+  .badge-draft { background: #FFF3E0; color: #E65100; border: 1px solid #FFCC80; }
+  .badge-read { background: var(--table-head); color: var(--green); }
+  .badge-check { background: #E3F2FD; color: #1565C0; }
 
-        /* =========================================
-           2. 表格與文字排版
-           ========================================= */
-        
-        .phone-header {
-            color: #0277BD; 
-            font-weight: bold; font-size: 1.15rem;
-            margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
-        }
-        .phone-header::before { content: '📞'; }
+  .empty { text-align: center; color: var(--muted); padding: 50px 20px; }
+  mark { background: var(--yellow); color: inherit; padding: 0 1px; border-radius: 2px; }
 
-        .map-list { 
-            list-style: none; padding: 0; margin: 0 0 25px 0; 
-            color: #444; font-size: 1.05rem; 
-        }
-        .map-list li { margin-bottom: 8px; padding-left: 12px; border-left: 4px solid var(--header-bg); }
-        .map-list strong { color: #d84315; }
+  /* =========================================
+     4. 內文排版（卡片詳細內容）
+     ========================================= */
+  .phone-header {
+    color: #0277BD; font-weight: bold; font-size: 1.1rem;
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .phone-header::before { content: '📞'; }
+  .map-list { list-style: none; padding: 0; margin: 0 0 22px; color: #444; }
+  .map-list li { margin-bottom: 8px; padding-left: 12px; border-left: 4px solid var(--header-bg); }
+  .map-list strong { color: #d84315; }
 
-        /* 表格配色 */
-        .map-table { 
-            width: 100%; border-collapse: separate; border-spacing: 0; 
-            font-size: 1rem; 
-            background: white; border-radius: 12px; overflow: hidden;
-            border: 1px solid #eee;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-        }
-        
-        .map-table th { 
-            background-color: var(--table-header-bg); 
-            color: #1B5E20; 
-            font-weight: bold; padding: 15px 12px; text-align: left; 
-            border-bottom: 2px solid #A5D6A7;
-        }
-        
-        .map-table td { padding: 12px; border-bottom: 1px solid #f5f5f5; color: #444; vertical-align: middle; }
-        .map-table tr:nth-child(even) { background-color: #FAFCFA; }
+  .map-table {
+    width: 100%; border-collapse: separate; border-spacing: 0; font-size: 1rem;
+    background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #eee;
+  }
+  .map-table th {
+    background: var(--table-head); color: var(--green-dark); font-weight: bold;
+    padding: 12px; text-align: left; border-bottom: 2px solid #A5D6A7;
+  }
+  .map-table td { padding: 10px 12px; border-bottom: 1px solid #f5f5f5; color: #444; vertical-align: middle; }
+  .map-table tr:nth-child(even) { background: #FAFCFA; }
 
-        /* 色點 */
-        .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,0.1);}
-        .dot-grey { background: #9E9E9E; } .dot-red { background: #E53935; }
-        .dot-green { background: #43A047; } .dot-blue { background: #1E88E5; }
-        .dot-orange { background: #FB8C00; } .dot-purple { background: #8E24AA; }
-        .dot-yellow { background: #FDD835; border: 1px solid #F9A825; }
-        .dot-white { background: #FFFFFF; border: 1px solid #ccc; }
+  .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .dot-grey { background: #9E9E9E; } .dot-red { background: #E53935; }
+  .dot-green { background: #43A047; } .dot-blue { background: #1E88E5; }
+  .dot-orange { background: #FB8C00; } .dot-purple { background: #8E24AA; }
+  .dot-yellow { background: #FDD835; border: 1px solid #F9A825; }
+  .dot-white { background: #fff; border: 1px solid #ccc; }
 
-        .info-list-chair { padding-left: 20px; color: #444; margin-top: 10px;}
-        .info-list-chair li { margin-bottom: 10px; }
-        
-        b { 
-            color: var(--primary-green); 
-            font-size: 1.25rem; display: block; margin-bottom: 12px; 
-            border-bottom: 2px solid #E8F5E9; padding-bottom: 8px;
-        }
+  .info-list, .steps { padding-left: 22px; color: #444; margin: 10px 0 14px; }
+  .info-list li, .steps li { margin-bottom: 9px; }
+  .steps li::marker { color: var(--green); font-weight: 700; }
+  .tip  { background: var(--tip-bg); border-left: 4px solid #81C784; padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+  .warn { background: var(--warn-bg); border-left: 4px solid #E57373; color: var(--warn); padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+  .warn::before { content: '⚠️ '; }
 
-        /* =========================================
-           3. 左圖右文燈箱
-           ========================================= */
-        .lightbox {
-            display: none; position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%; 
-            background: rgba(30, 40, 30, 0.85); /* 深綠灰遮罩 */
-            z-index: 2000; justify-content: center; align-items: center;
-            backdrop-filter: blur(3px);
-        }
-        .lightbox.active { display: flex; animation: fadeIn 0.3s; }
+  /* 勾選清單 */
+  .checklist { list-style: none; padding: 0; margin: 14px 0; }
+  .checklist li { margin-bottom: 6px; }
+  .checklist label {
+    display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+    padding: 10px 12px; border-radius: 10px; background: #FAFCFA; border: 1px solid #E8F5E9;
+    transition: background 0.15s;
+  }
+  .checklist input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--green); flex-shrink: 0; }
+  .checklist input:checked + span { color: #9E9E9E; text-decoration: line-through; }
+  .checklist label:has(input:checked) { background: var(--table-head); }
+  .check-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; color: var(--muted); }
+  .link-btn { background: none; border: none; color: var(--green); font: inherit; cursor: pointer; text-decoration: underline; padding: 4px; }
 
-        .lightbox-container {
-            width: 95%; max-width: 1200px; height: 85vh;
-            background: white;
-            border-radius: 12px;
-            display: flex; 
-            overflow: hidden;
-            position: relative;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.25);
-        }
+  /* =========================================
+     5. 燈箱（左圖右文；手機上下排列）
+     ========================================= */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(30,40,30,0.85); backdrop-filter: blur(3px);
+    justify-content: center; align-items: center;
+  }
+  .lightbox.active { display: flex; animation: fadeIn 0.25s; }
+  .lb-box {
+    width: 95%; max-width: 1200px; height: 88vh; background: #fff; border-radius: 12px;
+    display: flex; overflow: hidden; position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  }
+  .lb-img-area {
+    flex: 6; display: flex; align-items: center; justify-content: center;
+    border-right: 1px solid #f0f0f0; padding: 15px; background: #fff;
+  }
+  .lb-img-area img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .lb-box.no-img .lb-img-area { display: none; }
+  .lb-text {
+    flex: 4; padding: 30px 34px 24px; overflow-y: auto;
+    font-size: 1.08rem; line-height: 1.8; display: flex; flex-direction: column;
+  }
+  .lb-box.no-img .lb-text { flex: 1; max-width: 760px; margin: 0 auto; }
+  .lb-cat { font-size: 0.85rem; color: var(--muted); }
+  .lb-title {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    color: var(--green); font-size: 1.35rem; margin: 2px 40px 14px 0;
+    border-bottom: 2px solid var(--table-head); padding-bottom: 8px;
+  }
+  .lb-content { flex: 1; }
+  .lb-footer {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    border-top: 1px solid #f0f0f0; margin-top: 18px; padding-top: 14px;
+    font-size: 0.9rem; color: var(--muted);
+  }
+  .read-btn {
+    border: 1px solid var(--green); background: #fff; color: var(--green);
+    border-radius: 20px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .read-btn.done { background: var(--green); color: #fff; }
 
-        .lightbox-img-area {
-            flex: 6; 
-            background: #ffffff; 
-            display: flex; align-items: center; justify-content: center;
-            position: relative;
-            border-right: 1px solid #f0f0f0;
-            padding: 15px;
-        }
-        .lightbox-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .lb-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(255,255,255,0.9); border: 1px solid rgba(46,125,50,0.25);
+    color: var(--green); font-size: 22px; cursor: pointer; z-index: 2020;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lb-btn:hover { background: var(--green); color: #fff; }
+  .lb-prev { left: 12px; } .lb-next { right: 12px; }
+  .lb-close {
+    position: absolute; top: 12px; right: 12px; z-index: 2030;
+    width: 40px; height: 40px; border-radius: 50%; border: none;
+    background: rgba(0,0,0,0.06); color: #555; font-size: 26px; cursor: pointer;
+  }
+  .lb-close:hover { background: rgba(0,0,0,0.15); }
 
-        .lightbox-text-area {
-            flex: 4;
-            padding: 35px;
-            overflow-y: auto;
-            background: white;
-            font-size: 1.1rem; line-height: 1.8;
-            color: #333;
-        }
+  @media (max-width: 768px) {
+    .lb-box { flex-direction: column; width: 100%; height: 100%; border-radius: 0; }
+    .lb-img-area { flex: 0 0 38%; border-right: none; border-bottom: 1px solid #f0f0f0; }
+    .lb-text { padding: 20px 20px 16px; }
+    .lb-btn { top: auto; bottom: 12px; transform: none; width: 42px; height: 42px; }
+    .lb-prev { left: 14px; } .lb-next { right: auto; left: 64px; }
+    .lb-footer { padding-left: 100px; }
+  }
 
-        @media (max-width: 768px) {
-            .lightbox-container { flex-direction: column; width: 100%; height: 100%; border-radius: 0; }
-            .lightbox-img-area { 
-                flex: 4; 
-                border-right: none; 
-                border-bottom: 1px solid #f0f0f0;
-                padding: 10px;
-            }
-            .lightbox-text-area { flex: 6; padding: 25px; }
-        }
-
-        /* 切換按鈕 (墨綠色) */
-        .lb-btn {
-            position: absolute; top: 50%; transform: translateY(-50%);
-            width: 50px; height: 50px; border-radius: 50%;
-            background: rgba(46, 125, 50, 0.15); 
-            border: 1px solid rgba(46, 125, 50, 0.2);
-            color: var(--primary-green);
-            font-size: 24px; cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            z-index: 2020; transition: all 0.2s;
-        }
-        .lb-btn:hover { background: rgba(46, 125, 50, 0.9); color: white; border-color: transparent; }
-        .lb-prev { left: 10px; } .lb-next { right: 10px; }
-        
-        .lb-close { 
-            position: absolute; top: 15px; right: 15px; 
-            width: 40px; height: 40px; background: rgba(0,0,0,0.05); 
-            color: #555; 
-            font-size: 28px; border-radius: 50%; 
-            display: flex; align-items: center; justify-content: center; 
-            cursor: pointer; z-index: 2030; transition: all 0.2s;
-        }
-        .lb-close:hover { background: rgba(0,0,0,0.15); color: #000; }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    </style>
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
 </head>
 <body>
 
-<header>
-    <h1>診所新人助理教學手冊</h1>
-</header>
-
-<nav class="nav-scroller" id="navContainer"></nav>
-
-<main>
-    <div id="loading" style="text-align:center; padding:20px; color:#666;">系統載入中...</div>
-    <div id="contentArea" class="card-grid"></div>
-</main>
-
-<div class="lightbox" id="lightbox">
-    <div class="lb-close" onclick="closeLightbox()">×</div>
-    <button class="lb-btn lb-prev" onclick="changeSlide(-1)">❮</button>
-    <button class="lb-btn lb-next" onclick="changeSlide(1)">❯</button>
-
-    <div class="lightbox-container">
-        <div class="lightbox-img-area" id="lbTouchArea">
-            <img src="" class="lightbox-img" id="lbImage">
-            <div id="lbFallback" style="display:none; color:#ccc; text-align:center;">(圖片暫缺)</div>
-        </div>
-        <div class="lightbox-text-area">
-            <div id="lbDesc"></div>
-        </div>
+<div class="topbar">
+  <div class="title-row">
+    <h1>診所新人手冊</h1>
+    <div class="search">
+      <input id="search" type="search" placeholder="搜尋，例如：吸唾、根管、健保卡" autocomplete="off" aria-label="搜尋手冊內容">
     </div>
+  </div>
+  <nav class="nav"><div class="nav-inner" id="nav"></div></nav>
 </div>
 
+<main>
+  <div class="section-head" id="sectionHead"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lb-box" id="lbBox">
+    <button class="lb-close" onclick="closeLightbox()" aria-label="關閉">×</button>
+    <button class="lb-btn lb-prev" onclick="step(-1)" aria-label="上一張">❮</button>
+    <button class="lb-btn lb-next" onclick="step(1)" aria-label="下一張">❯</button>
+    <div class="lb-img-area" id="lbImgArea"><img id="lbImg" alt=""></div>
+    <div class="lb-text">
+      <div class="lb-cat" id="lbCat"></div>
+      <h2 class="lb-title" id="lbTitle"></h2>
+      <div class="lb-content" id="lbContent"></div>
+      <div class="lb-footer">
+        <span id="lbPos"></span>
+        <button class="read-btn" id="readBtn" onclick="toggleRead()">標記為已學會</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="content.js"></script>
 <script>
-    // ===================================
-    // 1. 資料庫
-    // ===================================
+// ===================================
+// 1. 資料整理
+// ===================================
+const ALL = [];
+MANUAL.forEach(cat => cat.items.forEach(it => {
+  it.cat = cat;
+  it.text = toText(it.body) + ' ' + (it.checklist || []).join(' ');
+  it.imgSrc = it.img === false ? null : (it.img || `images/${it.id}.jpg`);
+  ALL.push(it);
+}));
 
-    const html1F = `
-        <b>【1F 環境配置與分機】</b>
-        <div class="phone-header">電話分機 (藍字)</div>
-        <ul class="map-list">
-            <li><strong>1F 櫃台 (11-13)：</strong>掛號、約診、收費</li>
-            <li><strong>後勤區 (14-16)：</strong>休息室、X光、諮詢</li>
-        </ul>
-        
-        <table class="map-table">
-            <thead>
-                <tr>
-                    <th width="15%">冷氣</th>
-                    <th width="35%">區域</th>
-                    <th>色碼</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>櫃台</td>
-                    <td>--</td>
-                </tr>
-                <tr>
-                    <td rowspan="2">2</td>
-                    <td>X光室</td>
-                    <td>--</td>
-                </tr>
-                <tr>
-                    <td>第7診</td>
-                    <td><span class="dot dot-grey"></span>107 (灰)</td>
-                </tr>
-            </tbody>
-        </table>`;
+function toText(html) {
+  const d = document.createElement('div');
+  d.innerHTML = html || '';
+  return d.textContent.replace(/\s+/g, ' ').trim();
+}
+function esc(s) {
+  return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
 
-    const html2F = `
-        <b>【2F 環境配置與分機】</b>
-        <div class="phone-header">電話分機 (藍字)</div>
-        <ul class="map-list">
-            <li><strong>2F 診間 (21-26)：</strong>各診療椅</li>
-            <li><strong>後勤 (27-28)：</strong>消毒室、醫修</li>
-        </ul>
-        
-        <table class="map-table">
-            <thead>
-                <tr>
-                    <th width="15%">冷氣</th>
-                    <th width="35%">診別</th>
-                    <th>色碼</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>3</td>
-                    <td>第1診</td>
-                    <td><span class="dot dot-red"></span>201 (紅)</td>
-                </tr>
-                <tr>
-                    <td rowspan="2">4</td>
-                    <td>第2診</td>
-                    <td><span class="dot dot-green"></span>202 (綠)</td>
-                </tr>
-                <tr>
-                    <td>第3診</td>
-                    <td><span class="dot dot-yellow"></span>203 (黃)</td>
-                </tr>
-                <tr>
-                    <td rowspan="2">5</td>
-                    <td>第4診</td>
-                    <td><span class="dot dot-orange"></span>204 (橘)</td>
-                </tr>
-                <tr>
-                    <td>第5診</td>
-                    <td><span class="dot dot-blue"></span>205 (藍)</td>
-                </tr>
-                <tr>
-                    <td rowspan="2">6</td>
-                    <td>第6診</td>
-                    <td><span class="dot dot-purple"></span>206 (紫)</td>
-                </tr>
-                <tr>
-                    <td>消毒室</td>
-                    <td><span class="dot dot-white"></span>(白)</td>
-                </tr>
-            </tbody>
-        </table>`;
+// ===================================
+// 2. 本機儲存（已學會、今日勾選）
+//    只存在這台裝置的瀏覽器裡；無法使用時照常顯示
+// ===================================
+const store = {
+  get(k, def) { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch (e) { return def; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let readSet = new Set(store.get('manual-read', []));
+const today = new Date().toLocaleDateString('sv');   // YYYY-MM-DD
+let checks = store.get('manual-checks', {});
+if (checks.date !== today) checks = { date: today, items: {} };
 
-    const db = {
-        "map_1": html1F,
-        "map_2": html2F,
-        
-        "chair_1": `
-            <b>【基本功能介紹】</b>
-            <p>請對照圖片中的編號位置：</p>
-            <ul class="info-list-chair">
-                <li><strong>1. 控制面板：</strong>操作椅位升降與記憶。</li>
-                <li><strong>2. 電源總開關：</strong>每日開診前請確認開啟。</li>
-                <li><strong>3. 氣壓調整：</strong>調整 H/P 出氣量。</li>
-                <li><strong>4. 電動馬達：</strong>(選配) 慢速磨牙機。</li>
-                <li><strong>5. FARO 頭燈：</strong>反射式 LED 手術燈。</li>
-                <li><strong>6. 腳踏開關：</strong>控制手機運轉。</li>
-            </ul>`,
-            
-        "chair_2": `
-            <b>【控制面板操作】</b>
-            <ul class="info-list-chair">
-                <li><strong>S1 / S2 (記憶鍵)：</strong>調整好位置後，長壓直到聽到「嗶」聲即記憶完成。</li>
-                <li><strong>0 (復位鍵)：</strong>讓診療椅回到最低、椅背最直的狀態。</li>
-                <li><strong>漱口鍵：</strong>椅背自動升起，再按一次會回到原治療位置。</li>
-                <li><strong>杯水/痰盆：</strong>控制給水與沖洗痰盆。</li>
-            </ul>`,
-            
-        "chair_3": `
-            <b>【腳踏板操作】</b>
-            <ul class="info-list-chair">
-                <li><strong>右邊踏板 (A)：</strong>僅供氣運轉 (無水)。</li>
-                <li><strong>左邊踏板 (W)：</strong>有水有氣供應。</li>
-            </ul>
-            <p><strong>💡 操作技巧：</strong><br>踩踏的深淺可控制轉速，輕踩為慢速，重踩為全速。</p>`,
-            
-        "chair_4": `
-            <b>【底座腳控】</b>
-            <p>當雙手皆有汙染或忙碌時，可用腳尖撥動底座開關：</p>
-            <ul class="info-list-chair">
-                <li><strong>搖桿：</strong>上下控制升降，左右控制椅背傾斜。</li>
-                <li><strong>按鍵：</strong>包含記憶位 S1、S2 及復位功能。</li>
-            </ul>
-            <p style="color:#d32f2f;">※ 請保持底座周圍淨空，避免椅子下降時壓壞物品。</p>`,
-            
-        "chair_5": `
-            <b>【側邊旋鈕調整】</b>
-            <ul class="info-list-chair">
-                <li><strong>水量調整：</strong>逆時針旋轉可變大，順時針變小。</li>
-                <li><strong>氣量調整：</strong>通常設定好後不需頻繁更動。</li>
-            </ul>
-            <p><strong>⚠️ 故障排除：</strong><br>若手機不出水，請優先檢查這裡的旋鈕是否被誤關。</p>`,
-            
-        "chair_6": `
-            <b>【儀表板功能】</b>
-            <ul class="info-list-chair">
-                <li><strong>1. 氣壓式煞車鈕：</strong>按住按鈕，醫師盤面即可自由移動高低；放開即鎖定。</li>
-                <li><strong>2. 進氣壓力表：</strong>正常運作壓力應在 <strong>3kg ~ 4.5kg</strong> 之間。</li>
-            </ul>`,
-            
-        "chair_7": `
-            <b>【FARO 手術燈】</b>
-            <ul class="info-list-chair">
-                <li><strong>開關：</strong>手桿向左撥為亮，向右撥為暗。</li>
-                <li><strong>模式切換：</strong>向左長壓 5 秒，聽到嗶嗶聲可切換模式。</li>
-                <li><strong>消毒：</strong>兩側握柄可拆下，放入高溫高壓鍋消毒 (134°C)。</li>
-            </ul>`,
-            
-        "chair_8": `
-            <b>【電動馬達 (選配)】</b>
-            <ul class="info-list-chair">
-                <li><strong>1:1：</strong>正常轉速模式。</li>
-                <li><strong>1:5：</strong>加速模式 (紅標手機用)。</li>
-                <li><strong>REV：</strong>反轉模式 (通常用於根管治療)。</li>
-            </ul>
-            <p><strong>⚠️ 故障排除：</strong><br>若螢幕顯示錯誤代碼，請將主機「放回掛架」，等待幾秒後再次拿起，即可重置。</p>`,
-            
-        "chair_9": `
-            <b>【重要保養：濾網】</b>
-            <p>位於機身側蓋內部，請定期檢查：</p>
-            <ul class="info-list-chair">
-                <li><strong>1. 吸唾濾網：</strong>建議每週拆下清洗 (逆時針旋開)。</li>
-                <li><strong>2. 逆流閥 (標示8)：</strong>
-                    <br>操作方式：將閥門往上推，逆流約 20 秒清潔管路。
-                    <br><strong style="color:red;">注意：完成後務必將閥門往下拉到底！</strong>
-                    <br>(若沒拉到底，吸唾管會沒有吸力)
-                </li>
-            </ul>`,
-            
-        "chair_10": `
-            <b>【緊急處置：總開關】</b>
-            <ul class="info-list-chair">
-                <li><strong>1. 進氣總開關</strong></li>
-                <li><strong>2. 進水總開關</strong></li>
-            </ul>
-            <p>若發現診療椅有嚴重漏水、漏氣聲，或無法停止運作時，請立即關閉這兩個開關，並通知廠商維修。</p>`
-    };
+// ===================================
+// 3. 畫面
+// ===================================
+let currentCat = MANUAL[0].id;
+let visible = [];      // 目前畫面上的卡片（燈箱左右切換用）
+let lbIndex = 0;
 
-    const cats = [
-        {id:'map', name:'環境配置', color:'#FFF9C4'}, 
-        {id:'chair', name:'診療椅操作', color:'#FFF9C4'},
-        {id:'instrument', name:'器械準備', color:'#FFF9C4'},
-        {id:'other', name:'其他事項', color:'#FFF9C4'}
-    ];
+function renderNav() {
+  document.getElementById('nav').innerHTML = MANUAL.map(c => {
+    const done = c.items.filter(i => readSet.has(i.id)).length;
+    return `<button class="nav-btn ${c.id === currentCat ? 'active' : ''}" onclick="showCategory('${c.id}')">
+      ${c.icon} ${esc(c.name)}<span class="count">${done}/${c.items.length}</span></button>`;
+  }).join('');
+}
 
-    // ===================================
-    // 2. 核心邏輯
-    // ===================================
-    let galleryList = [];
-    let currentGalleryIndex = 0;
-    
-    window.onload = function() {
-        try {
-            initNav();
-            loadCategory('map');
-            setupSwipe();
-            setupKeyboard();
-            document.getElementById('loading').style.display = 'none';
-        } catch(e) {
-            console.error(e);
-            document.getElementById('loading').innerText = '載入發生錯誤，請重新整理';
-        }
-    };
+function showCategory(id, push = true) {
+  const cat = MANUAL.find(c => c.id === id) || MANUAL[0];
+  currentCat = cat.id;
+  document.getElementById('search').value = '';
+  if (push) history.replaceState(null, '', '#' + cat.id);
+  renderNav();
+  const done = cat.items.filter(i => readSet.has(i.id)).length;
+  const pct = cat.items.length ? Math.round(done / cat.items.length * 100) : 0;
+  document.getElementById('sectionHead').innerHTML = `
+    <h2>${cat.icon} ${esc(cat.name)}</h2>
+    <div class="progress">已學會 ${done} / ${cat.items.length}
+      <div class="bar"><span style="width:${pct}%"></span></div></div>`;
+  renderCards(cat.items, false);
+  document.querySelector('.nav-btn.active')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
 
-    function initNav() {
-        const nav = document.getElementById('navContainer');
-        cats.forEach((c, i) => {
-            const btn = document.createElement('button');
-            btn.className = `nav-btn ${i===0?'active':''}`;
-            btn.innerText = c.name;
-            btn.onclick = (e) => {
-                document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-                e.target.classList.add('active');
-                loadCategory(c.id);
-            };
-            nav.appendChild(btn);
-        });
-    }
+function search(q) {
+  q = q.trim().toLowerCase();
+  if (!q) return showCategory(currentCat);
+  const words = q.split(/\s+/);
+  const hits = ALL.filter(it => words.every(w => (it.title + ' ' + it.text).toLowerCase().includes(w)));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sectionHead').innerHTML =
+    `<h2>搜尋「${esc(q)}」</h2><div class="progress">找到 ${hits.length} 筆</div>`;
+  renderCards(hits, true, words);
+}
 
-    function loadCategory(catId) {
-        const grid = document.getElementById('contentArea');
-        grid.innerHTML = '';
-        galleryList = []; 
+function highlight(text, words) {
+  let out = esc(text);
+  if (!words) return out;
+  words.forEach(w => {
+    if (!w) return;
+    const re = new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    out = out.replace(re, m => `<mark>${m}</mark>`);
+  });
+  return out;
+}
 
-        const MAX_CHECK = 20; 
+function snippet(it, words) {
+  if (!words) return it.text;
+  const pos = it.text.toLowerCase().indexOf(words[0]);
+  return pos > 30 ? '…' + it.text.slice(pos - 20) : it.text;
+}
 
-        for(let i=1; i<=MAX_CHECK; i++){
-            const key = `${catId}_${i}`;
-            const text = db[key];
-            if(!text && i > 10) continue;
+function renderCards(items, showCat, words) {
+  visible = items;
+  const grid = document.getElementById('grid');
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty">${words ? '找不到符合的內容，換個關鍵字試試。' : '這個章節還沒有內容。'}</div>`;
+    return;
+  }
+  grid.innerHTML = items.map((it, i) => `
+    <button class="card" onclick="openLightbox(${i})">
+      ${it.imgSrc ? `
+        <div class="card-img-wrap">
+          <img class="card-img" src="${it.imgSrc}" alt="" loading="lazy"
+               onerror="this.replaceWith(missingImg('${it.imgSrc}'))">
+        </div>` : ''}
+      <div class="card-body">
+        ${showCat ? `<div class="card-cat">${it.cat.icon} ${esc(it.cat.name)}</div>` : ''}
+        <div class="card-title">${highlight(it.title, words)} ${badges(it)}</div>
+        <p class="card-text">${highlight(snippet(it, words), words)}</p>
+      </div>
+    </button>`).join('');
+}
 
-            const path = `images/${key}.jpg`;
-            const galleryIndex = galleryList.length;
-            
-            galleryList.push({ src: path, html: text || "待補充", key: key });
+function badges(it) {
+  let b = '';
+  if (readSet.has(it.id)) b += '<span class="badge badge-read">✓ 已學會</span>';
+  if (it.checklist) {
+    const n = (checks.items[it.id] || []).length;
+    b += `<span class="badge badge-check">今日 ${n}/${it.checklist.length}</span>`;
+  }
+  if (it.draft) b += '<span class="badge badge-draft">草稿・待確認</span>';
+  return b;
+}
 
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.onclick = () => openLightbox(galleryIndex);
+function missingImg(src) {
+  const d = document.createElement('div');
+  d.className = 'img-missing';
+  d.innerHTML = `<span class="ico">🖼️</span>圖片待補<code>${esc(src)}</code>`;
+  return d;
+}
 
-            card.innerHTML = `
-                <div class="card-img-wrap">
-                    <img src="${path}" class="card-img" loading="lazy" 
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
-                    <div class="img-fallback">
-                        <b>圖片暫缺</b>
-                        <small>images/${key}.jpg</small>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="card-text">${text ? text.replace(/<[^>]*>?/gm, '') : "點擊查看詳情..."}</div>
-                </div>
-            `;
-            grid.appendChild(card);
-        }
-    }
+// ===================================
+// 4. 燈箱
+// ===================================
+function openLightbox(i) {
+  lbIndex = i;
+  updateLightbox();
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
 
-    // ===================================
-    // 3. 燈箱功能
-    // ===================================
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+  if (document.getElementById('search').value.trim()) search(document.getElementById('search').value);
+  else showCategory(currentCat);
+}
 
-    function openLightbox(idx) {
-        if(idx < 0 || idx >= galleryList.length) return;
-        currentGalleryIndex = idx;
-        updateLightboxContent();
-        document.getElementById('lightbox').classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
+function step(dir) {
+  lbIndex = (lbIndex + dir + visible.length) % visible.length;
+  updateLightbox();
+}
 
-    function closeLightbox() {
-        document.getElementById('lightbox').classList.remove('active');
-        document.body.style.overflow = '';
-    }
+function updateLightbox() {
+  const it = visible[lbIndex];
+  const box = document.getElementById('lbBox');
+  const img = document.getElementById('lbImg');
+  box.classList.toggle('no-img', !it.imgSrc);
+  if (it.imgSrc) {
+    img.onerror = () => box.classList.add('no-img');
+    img.src = it.imgSrc;
+  }
+  document.getElementById('lbCat').textContent = `${it.cat.icon} ${it.cat.name}`;
+  document.getElementById('lbTitle').innerHTML =
+    esc(it.title) + (it.draft ? ' <span class="badge badge-draft">草稿・待確認</span>' : '');
+  document.getElementById('lbContent').innerHTML = (it.body || '') + renderChecklist(it);
+  document.getElementById('lbPos').textContent = `${lbIndex + 1} / ${visible.length}`;
+  const btn = document.getElementById('readBtn');
+  const read = readSet.has(it.id);
+  btn.classList.toggle('done', read);
+  btn.textContent = read ? '✓ 已學會' : '標記為已學會';
+  document.querySelector('.lb-text').scrollTop = 0;
+  document.querySelectorAll('.lb-btn').forEach(b => b.style.display = visible.length > 1 ? '' : 'none');
+}
 
-    function changeSlide(direction) {
-        let newIndex = currentGalleryIndex + direction;
-        if (newIndex >= galleryList.length) newIndex = 0;
-        if (newIndex < 0) newIndex = galleryList.length - 1;
-        currentGalleryIndex = newIndex;
-        updateLightboxContent();
-    }
+function renderChecklist(it) {
+  if (!it.checklist) return '';
+  const done = checks.items[it.id] || [];
+  return `<ul class="checklist">${it.checklist.map((c, i) => `
+      <li><label><input type="checkbox" ${done.includes(i) ? 'checked' : ''}
+        onchange="toggleCheck('${it.id}', ${i}, this.checked)"><span>${esc(c)}</span></label></li>`).join('')}
+    </ul>
+    <div class="check-footer"><span id="checkCount">今日完成 ${done.length} / ${it.checklist.length}</span>
+      <button class="link-btn" onclick="resetChecks('${it.id}')">全部清除</button></div>`;
+}
 
-    function updateLightboxContent() {
-        const item = galleryList[currentGalleryIndex];
-        const imgEl = document.getElementById('lbImage');
-        const fallbackEl = document.getElementById('lbFallback');
-        const descEl = document.getElementById('lbDesc');
-        
-        imgEl.style.display = 'block';
-        fallbackEl.style.display = 'none';
-        
-        imgEl.src = item.src;
-        imgEl.onerror = function() {
-            this.style.display = 'none';
-            fallbackEl.style.display = 'block';
-        };
-        
-        descEl.innerHTML = item.html;
-    }
+function toggleCheck(id, i, on) {
+  const arr = new Set(checks.items[id] || []);
+  on ? arr.add(i) : arr.delete(i);
+  checks.items[id] = [...arr];
+  store.set('manual-checks', checks);
+  const total = ALL.find(x => x.id === id).checklist.length;
+  document.getElementById('checkCount').textContent = `今日完成 ${arr.size} / ${total}`;
+}
 
-    function setupSwipe() {
-        let touchStartX = 0;
-        const touchArea = document.getElementById('lbTouchArea');
-        if(!touchArea) return;
+function resetChecks(id) {
+  checks.items[id] = [];
+  store.set('manual-checks', checks);
+  updateLightbox();
+}
 
-        touchArea.addEventListener('touchstart', e => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, {passive: true});
+function toggleRead() {
+  const id = visible[lbIndex].id;
+  readSet.has(id) ? readSet.delete(id) : readSet.add(id);
+  store.set('manual-read', [...readSet]);
+  updateLightbox();
+}
 
-        touchArea.addEventListener('touchend', e => {
-            const touchEndX = e.changedTouches[0].screenX;
-            if (touchEndX < touchStartX - 50) changeSlide(1); 
-            if (touchEndX > touchStartX + 50) changeSlide(-1);
-        }, {passive: true});
-    }
+// ===================================
+// 5. 操作：滑動、鍵盤、搜尋、網址
+// ===================================
+(function setup() {
+  let x0 = 0;
+  const area = document.getElementById('lbImgArea');
+  area.addEventListener('touchstart', e => { x0 = e.changedTouches[0].screenX; }, { passive: true });
+  area.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].screenX - x0;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
 
-    function setupKeyboard() {
-        document.addEventListener('keydown', (e) => {
-            if(!document.getElementById('lightbox').classList.contains('active')) return;
-            if(e.key === 'ArrowLeft') changeSlide(-1);
-            if(e.key === 'ArrowRight') changeSlide(1);
-            if(e.key === 'Escape') closeLightbox();
-        });
-    }
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('active')) return;
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'Escape') closeLightbox();
+  });
+  document.getElementById('lightbox').addEventListener('click', e => {
+    if (e.target.id === 'lightbox') closeLightbox();
+  });
+
+  let t;
+  document.getElementById('search').addEventListener('input', e => {
+    clearTimeout(t);
+    t = setTimeout(() => search(e.target.value), 150);
+  });
+
+  const fromHash = () => {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    showCategory(MANUAL.some(c => c.id === hash) ? hash : MANUAL[0].id, false);
+  };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
 </script>
-
 </body>
 </html>
